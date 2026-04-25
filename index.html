@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIZORA — AI Design Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface2: #1c1f2b;
+      --accent: #7c6dfa;
+      --accent2: #f25f8c;
+      --accent3: #38d9c0;
+      --text: #e8eaf2;
+      --muted: #6b6f85;
+      --border: rgba(255,255,255,0.07);
+      --glow: rgba(124,109,250,0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background mesh */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,109,250,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(242,95,140,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 60% 30%, rgba(56,217,192,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(11,12,16,0.80);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    nav a:hover { color: var(--text); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124,109,250,0.15);
+      border: 1px solid rgba(124,109,250,0.35);
+      color: var(--accent);
+      border-radius: 100px;
+      padding: 0.3rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* ─── GENERATOR CARD ─── */
+    .generator-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    .gen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 0 60px rgba(124,109,250,0.08);
+    }
+
+    .gen-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gen-card h2 .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .gen-input-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .gen-input-row input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .gen-input-row input::placeholder { color: var(--muted); }
+    .gen-input-row input:focus { border-color: var(--accent); }
+
+    .select-row {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .select-row select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6f85' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2rem;
+    }
+    .select-row select:focus { border-color: var(--accent); }
+
+    /* ─── RESULT BOX ─── */
+    .result-box {
+      display: none;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-top: 1.2rem;
+      animation: fadeUp 0.4s ease;
+    }
+    .result-box.show { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+
+    .result-text {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 0.45rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* loading dots */
+    .loading { display: flex; gap: 5px; align-items: center; }
+    .loading span {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1.2s infinite;
+    }
+    .loading span:nth-child(2) { animation-delay: 0.2s; }
+    .loading span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ─── FEATURES ─── */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .feat-card:hover {
+      border-color: rgba(124,109,250,0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(124,109,250,0.10);
+    }
+
+    .feat-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .feat-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feat-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ─── USE CASES ─── */
+    .usecase-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1.1rem;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .usecase-content { display: none; }
+    .usecase-content.active { display: block; animation: fadeUp 0.3s ease; }
+
+    .usecase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .usecase-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .usecase-list li::before {
+      content: attr(data-num);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ─── COMPARISON TABLE ─── */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 0.85rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table th {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .compare-table td:first-child { font-weight: 600; color: var(--text); }
+    .compare-table td:not(:first-child) { color: var(--muted); font-size: 0.83rem; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:hover td { background: var(--surface2); }
+
+    .vizora-col {
+      background: rgba(124,109,250,0.07) !important;
+      color: var(--accent) !important;
+      font-weight: 600 !important;
+    }
+
+    .check { color: var(--accent3); font-weight: 700; }
+    .cross { color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.3rem;
+      font-size: 0.85rem;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      header { padding: 1rem 1.2rem; }
+      nav a:not(:last-child) { display: none; }
+      .gen-input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">VIZORA</div>
+  <nav>
+    <a onclick="scrollTo('#features')">Fitur</a>
+    <a onclick="scrollTo('#usecase')">Use Case</a>
+    <a onclick="scrollTo('#compare')">Perbandingan</a>
+    <button class="btn-primary" onclick="scrollTo('#generator')">Coba Gratis</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✦ AI Design Platform</div>
+  <h1>Desain Lebih Cepat<br />dengan <span>Kecerdasan AI</span></h1>
+  <p>Vizora mengotomatisasi proses desain grafis — dari ide menjadi karya visual dalam hitungan detik, tanpa perlu keahlian desain.</p>
+  <button class="btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;" onclick="scrollTo('#generator')">
+    Mulai Sekarang →
+  </button>
+</div>
+
+<!-- AI GENERATOR -->
+<div class="generator-wrap" id="generator">
+  <div class="gen-card">
+    <h2><span class="dot"></span> AI Design Generator</h2>
+
+    <div class="gen-input-row">
+      <input type="text" id="designPrompt" placeholder="Deskripsikan desain Anda... (misal: poster event musik modern)" />
+      <button class="btn-primary" id="generateBtn" onclick="generateDesign()">Generate</button>
+    </div>
+
+    <div class="select-row">
+      <select id="designType">
+        <option value="poster">🖼 Poster</option>
+        <option value="banner">📐 Banner</option>
+        <option value="instagram_post">📷 Instagram Post</option>
+        <option value="story">📱 Story</option>
+        <option value="logo_concept">✦ Konsep Logo</option>
+        <option value="brochure">📄 Brosur</option>
+      </select>
+      <select id="designStyle">
+        <option value="modern minimalis">Modern Minimalis</option>
+        <option value="bold & colorful">Bold & Colorful</option>
+        <option value="elegant & luxury">Elegant & Luxury</option>
+        <option value="playful & fun">Playful & Fun</option>
+        <option value="corporate & professional">Corporate & Professional</option>
+        <option value="retro & vintage">Retro & Vintage</option>
+      </select>
+      <select id="outputLang">
+        <option value="Indonesia">🇮🇩 Bahasa Indonesia</option>
+        <option value="Inggris">🇺🇸 English</option>
+      </select>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-label" id="resultLabel">Hasil Generasi</div>
+      <div class="result-text" id="resultText"></div>
+      <div class="result-actions" id="resultActions" style="display:none;">
+        <button class="btn-outline" onclick="copyResult()">📋 Salin</button>
+        <button class="btn-outline" onclick="generateDesign()">🔄 Regenerate</button>
+        <button class="btn-outline" onclick="generateCaption()">✍️ Buat Caption</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="section-label">Fitur Utama</div>
+  <div class="section-title">Semua yang Anda Butuhkan</div>
+  <div class="section-sub">Lima fitur inti yang membuat Vizora menjadi platform desain AI paling lengkap untuk kreator modern.</div>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon" style="background:rgba(124,109,250,0.15);">✦</div>
+      <h3>AI Design Generator</h3>
+      <p>Hasilkan desain otomatis hanya dari deskripsi teks. Dapatkan beberapa variasi yang siap pakai atau diedit lebih lanjut.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:rgba(242,95,140,0.15);">✏️</div>
+      <h3>Design Editor</h3>
+      <p>Edit desain dengan drag & drop yang intuitif. Ubah warna, font, dan tambahkan elemen gambar atau ikon dengan mudah.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:rgba(56,217,192,0.15);">🤖</div>
+      <h3>Smart Assistant AI</h3>
+      <p>Asisten cerdas yang menganalisis desain Anda dan memberikan saran perbaikan layout, warna, serta rekomendasi estetika.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:rgba(255,200,80,0.15);">⚡</div>
+      <h3>Auto Content Generator</h3>
+      <p>Ubah satu desain ke berbagai format sekaligus: post Instagram, story, banner web, atau caption otomatis siap posting.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:rgba(100,200,255,0.15);">👥</div>
+      <h3>Collaboration</h3>
+      <p>Kerja tim secara real-time dalam satu kanvas. Beri komentar, notifikasi perubahan, dan bagikan desain dengan tim Anda.</p>
+    </div>
+  </div>
+</div>
+
+<!-- USE CASE -->
+<div class="section" id="usecase">
+  <div class="section-label">Use Case</div>
+  <div class="section-title">Siapa yang Terlibat?</div>
+  <div class="section-sub">Aplikasi Vizora melibatkan dua aktor utama dengan peran yang saling melengkapi.</div>
+
+  <div class="usecase-tabs">
+    <button class="tab-btn active" onclick="switchTab('user')">👤 Pengguna</button>
+    <button class="tab-btn" onclick="switchTab('ai')">🤖 AI Design Engine</button>
+  </div>
+
+  <div class="usecase-content active" id="tab-user">
+    <ul class="usecase-list">
+      <li data-num="1">Menginput ide atau teks deskripsi desain yang ingin dibuat ke dalam sistem.</li>
+      <li data-num="2">Memilih dan mengedit desain yang dihasilkan AI sesuai kebutuhan dan selera.</li>
+      <li data-num="3">Menambahkan atau mengubah elemen desain seperti gambar, ikon, warna, dan tipografi.</li>
+      <li data-num="4">Berkolaborasi dengan pengguna lain secara real-time dalam satu proyek desain bersama.</li>
+      <li data-num="5">Mengekspor atau mempublikasikan desain final ke berbagai platform dan format file.</li>
+    </ul>
+  </div>
+
+  <div class="usecase-content" id="tab-ai">
+    <ul class="usecase-list">
+      <li data-num="1">Menganalisis input teks dan instruksi dari pengguna untuk memahami konteks desain.</li>
+      <li data-num="2">Menghasilkan desain secara otomatis berdasarkan prompt, gaya, dan format yang dipilih.</li>
+      <li data-num="3">Menyesuaikan layout, komposisi warna, dan tipografi secara algoritmik untuk estetika optimal.</li>
+      <li data-num="4">Memberikan saran dan rekomendasi perbaikan desain menggunakan analisis visual AI.</li>
+      <li data-num="5">Mengubah dan mengadaptasi desain ke berbagai format output secara otomatis.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- COMPARISON -->
+<div class="section" id="compare">
+  <div class="section-label">Perbandingan</div>
+  <div class="section-title">Vizora vs Kompetitor</div>
+  <div class="section-sub">Bagaimana Vizora dibandingkan dengan aplikasi desain populer lainnya di pasar.</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Fitur</th>
+          <th class="vizora-col">Vizora</th>
+          <th>Canva</th>
+          <th>Adobe</th>
+          <th>Figma</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI Design Generator</td>
+          <td class="vizora-col check">✓ Penuh</td>
+          <td class="check">✓ Terbatas</td>
+          <td class="cross">Sebagian</td>
+          <td class="cross">Tidak</td>
+        </tr>
+        <tr>
+          <td>Auto Layout Adjustment</td>
+          <td class="vizora-col check">✓</td>
+          <td class="cross">✗</td>
+          <td class="cross">✗</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Smart Assistant Feedback</td>
+          <td class="vizora-col check">✓ Real-time</td>
+          <td class="cross">✗</td>
+          <td class="cross">Terbatas</td>
+          <td class="cross">✗</td>
+        </tr>
+        <tr>
+          <td>Auto Content Multi-Format</td>
+          <td class="vizora-col check">✓</td>
+          <td class="check">✓</td>
+          <td class="cross">✗</td>
+          <td class="cross">✗</td>
+        </tr>
+        <tr>
+          <td>Kolaborasi Real-time</td>
+          <td class="vizora-col check">✓</td>
+          <td class="check">✓</td>
+          <td class="cross">Terbatas</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Offline Mode</td>
+          <td class="vizora-col check">✓ Sync Otomatis</td>
+          <td class="cross">✗</td>
+          <td class="check">✓</td>
+          <td class="cross">✗</td>
+        </tr>
+        <tr>
+          <td>Auto Branding Kit</td>
+          <td class="vizora-col check">✓</td>
+          <td class="check">✓</td>
+          <td class="cross">✗</td>
+          <td class="cross">✗</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:1.1rem;margin-bottom:0.4rem;">VIZORA</div>
+  <p>© 2026 Vizora AI Design Platform. Laporan Fitur & Use Case.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ─── NAVIGATION ─── */
+  function scrollTo(id) {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ─── TABS ─── */
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.usecase-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  /* ─── TOAST ─── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* ─── COPY ─── */
+  function copyResult() {
+    const text = document.getElementById('resultText').textContent;
+    navigator.clipboard.writeText(text).then(() => showToast('✓ Teks berhasil disalin!'));
+  }
+
+  /* ─── GENERATE CAPTION ─── */
+  async function generateCaption() {
+    const result = document.getElementById('resultText').textContent;
+    if (!result) return;
+    const prompt = document.getElementById('designPrompt').value;
+    await callAPI(
+      `Berdasarkan konsep desain ini: "${result.substring(0,300)}".\nBuat 3 caption menarik untuk media sosial (Instagram/LinkedIn) dalam bahasa Indonesia yang engaging, gunakan emoji yang relevan. Setiap caption 1-3 kalimat.`,
+      '✍️ Caption Media Sosial'
+    );
+  }
+
+  /* ─── MAIN GENERATE ─── */
+  async function generateDesign() {
+    const prompt = document.getElementById('designPrompt').value.trim();
+    if (!prompt) { showToast('⚠️ Masukkan deskripsi desain terlebih dahulu'); return; }
+
+    const type = document.getElementById('designType').value;
+    const style = document.getElementById('designStyle').value;
+    const lang  = document.getElementById('outputLang').value;
+
+    const typeLabel = document.getElementById('designType').options[document.getElementById('designType').selectedIndex].text;
+
+    const systemPrompt = `Kamu adalah Vizora, asisten AI untuk desain grafis profesional. 
+Berikan panduan desain yang detail, kreatif, dan actionable dalam bahasa ${lang}.
+Format respons dengan jelas menggunakan emoji dan struktur yang mudah dibaca.`;
+
+    const userPrompt = `Buat panduan desain ${typeLabel} dengan detail berikut:
+- Konsep/Tema: ${prompt}
+- Gaya Desain: ${style}
+- Tipe Output: ${typeLabel}
+
+Berikan:
+1. 🎨 Konsep Visual & Mood Board (2-3 kalimat deskriptif)
+2. 🖌️ Palet Warna (4-5 warna dengan kode hex)
+3. ✏️ Tipografi (font utama + font pendukung + alasan)
+4. 📐 Layout & Komposisi (struktur & hierarki elemen)
+5. 🖼️ Elemen Visual Utama (3-4 elemen kunci)
+6. 💡 Tips Eksekusi (2-3 saran praktis)
+
+Jadikan panduan ini inspiratif dan langsung bisa diimplementasikan!`;
+
+    await callAPI(userPrompt, '✦ Panduan Desain AI', systemPrompt);
+  }
+
+  /* ─── CALL ANTHROPIC API ─── */
+  async function callAPI(userMsg, label, systemMsg = '') {
+    const btn       = document.getElementById('generateBtn');
+    const resultBox = document.getElementById('resultBox');
+    const resultText = document.getElementById('resultText');
+    const resultLabel = document.getElementById('resultLabel');
+    const resultActions = document.getElementById('resultActions');
+
+    btn.disabled = true;
+    resultBox.classList.add('show');
+    resultLabel.textContent = label;
+    resultActions.style.display = 'none';
+    resultText.innerHTML = '<div class="loading"><span></span><span></span><span></span></div>';
+
+    try {
+      const body = {
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: userMsg }]
+      };
+      if (systemMsg) body.system = systemMsg;
+
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      const data = await res.json();
+
+      if (data.error) throw new Error(data.error.message);
+
+      const text = data.content.map(i => i.text || '').join('\n').trim();
+      resultText.textContent = text;
+      resultActions.style.display = 'flex';
+    } catch (err) {
+      resultText.textContent = '⚠️ Gagal menghubungi AI. Pastikan API Key Anthropic sudah dikonfigurasi.\n\nError: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
