@@ -1,825 +1,572 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vizora — Platform desain AI profesional berbasis web." />
   <title>VIZORA — AI Design Platform</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b0c10;
-      --surface: #13151c;
-      --surface2: #1c1f2b;
-      --accent: #7c6dfa;
-      --accent2: #f25f8c;
-      --accent3: #38d9c0;
-      --text: #e8eaf2;
-      --muted: #6b6f85;
-      --border: rgba(255,255,255,0.07);
-      --glow: rgba(124,109,250,0.25);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Background mesh */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,109,250,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(242,95,140,0.10) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 60% 30%, rgba(56,217,192,0.07) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ─── HEADER ─── */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 3rem;
-      background: rgba(11,12,16,0.80);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    nav { display: flex; gap: 2rem; align-items: center; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-      cursor: pointer;
-    }
-    nav a:hover { color: var(--text); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.55rem 1.4rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    /* ─── HERO ─── */
-    .hero {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 7rem 2rem 4rem;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(124,109,250,0.15);
-      border: 1px solid rgba(124,109,250,0.35);
-      color: var(--accent);
-      border-radius: 100px;
-      padding: 0.3rem 1rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.6rem;
-    }
-
-    .hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      max-width: 560px;
-      margin: 0 auto 2.5rem;
-      color: var(--muted);
-      font-size: 1.1rem;
-      line-height: 1.7;
-    }
-
-    /* ─── GENERATOR CARD ─── */
-    .generator-wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-      margin: 0 auto 5rem;
-      padding: 0 1.5rem;
-    }
-
-    .gen-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 0 60px rgba(124,109,250,0.08);
-    }
-
-    .gen-card h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .gen-card h2 .dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-    }
-
-    .gen-input-row {
-      display: flex;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .gen-input-row input {
-      flex: 1;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 1.2rem;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .gen-input-row input::placeholder { color: var(--muted); }
-    .gen-input-row input:focus { border-color: var(--accent); }
-
-    .select-row {
-      display: flex;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-
-    .select-row select {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      outline: none;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6f85' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      padding-right: 2rem;
-    }
-    .select-row select:focus { border-color: var(--accent); }
-
-    /* ─── RESULT BOX ─── */
-    .result-box {
-      display: none;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
-      margin-top: 1.2rem;
-      animation: fadeUp 0.4s ease;
-    }
-    .result-box.show { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.7rem;
-    }
-
-    .result-text {
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 1.75;
-      white-space: pre-wrap;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 0.45rem 1rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* loading dots */
-    .loading { display: flex; gap: 5px; align-items: center; }
-    .loading span {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: bounce 1.2s infinite;
-    }
-    .loading span:nth-child(2) { animation-delay: 0.2s; }
-    .loading span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
-      40% { transform: scale(1); opacity: 1; }
-    }
-
-    /* ─── FEATURES ─── */
-    .section {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto 5rem;
-      padding: 0 1.5rem;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 0.8rem;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 460px;
-      line-height: 1.65;
-      margin-bottom: 2.5rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.6rem;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-      cursor: default;
-    }
-    .feat-card:hover {
-      border-color: rgba(124,109,250,0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(124,109,250,0.10);
-    }
-
-    .feat-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-    }
-
-    .feat-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .feat-card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    /* ─── USE CASES ─── */
-    .usecase-tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.8rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 1.1rem;
-      color: var(--muted);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .usecase-content { display: none; }
-    .usecase-content.active { display: block; animation: fadeUp 0.3s ease; }
-
-    .usecase-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .usecase-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    .usecase-list li::before {
-      content: attr(data-num);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      min-width: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    /* ─── COMPARISON TABLE ─── */
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    .compare-table th, .compare-table td {
-      padding: 0.85rem 1.2rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    .compare-table th {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .compare-table td:first-child { font-weight: 600; color: var(--text); }
-    .compare-table td:not(:first-child) { color: var(--muted); font-size: 0.83rem; }
-    .compare-table tr:last-child td { border-bottom: none; }
-    .compare-table tr:hover td { background: var(--surface2); }
-
-    .vizora-col {
-      background: rgba(124,109,250,0.07) !important;
-      color: var(--accent) !important;
-      font-weight: 600 !important;
-    }
-
-    .check { color: var(--accent3); font-weight: 700; }
-    .cross { color: var(--muted); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    /* ─── TOAST ─── */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 1.3rem;
-      font-size: 0.85rem;
-      z-index: 999;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 640px) {
-      header { padding: 1rem 1.2rem; }
-      nav a:not(:last-child) { display: none; }
-      .gen-input-row { flex-direction: column; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <div class="auth-page" id="authPage" style="display: none;">
+    <div class="auth-card" style="position: relative;">
+      <button onclick="DOMUtil.toggleDisplay('authPage', false)"
+        style="position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; outline: none;">✖</button>
+      <div class="brand-icon" style="margin: 0 auto 1.5rem; width: 48px; height: 48px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.5 3L12 21L19.5 3" stroke="white" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M8.5 7L12 15L15.5 7" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 class="auth-title">Welcome to VIZORA</h2>
+      <p class="auth-subtitle">Masuk ke ruang kerja desain Anda</p>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">VIZORA</div>
-  <nav>
-    <a onclick="scrollTo('#features')">Fitur</a>
-    <a onclick="scrollTo('#usecase')">Use Case</a>
-    <a onclick="scrollTo('#compare')">Perbandingan</a>
-    <button class="btn-primary" onclick="scrollTo('#generator')">Coba Gratis</button>
-  </nav>
-</header>
+      <div id="loginForm">
+        <div class="gen-field">
+          <label class="field-label">Email</label>
+          <input type="email" id="loginEmail" class="field-input" placeholder="contoh@email.com">
+        </div>
+        <div class="gen-field" style="margin-bottom: 2rem;">
+          <label class="field-label">Password</label>
+          <input type="password" id="loginPass" class="field-input" placeholder="••••••••">
+        </div>
+        <button class="btn-generate" onclick="Auth.login()">Masuk</button>
+        <p style="text-align:center; margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted)">
+          Belum punya akun? <a href="javascript:void(0)" onclick="Auth.toggleMode('register')"
+            style="color:var(--accent); text-decoration:none; font-weight:600;">Daftar di sini</a>
+        </p>
+      </div>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-tag">✦ AI Design Platform</div>
-  <h1>Desain Lebih Cepat<br />dengan <span>Kecerdasan AI</span></h1>
-  <p>Vizora mengotomatisasi proses desain grafis — dari ide menjadi karya visual dalam hitungan detik, tanpa perlu keahlian desain.</p>
-  <button class="btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;" onclick="scrollTo('#generator')">
-    Mulai Sekarang →
-  </button>
-</div>
-
-<!-- AI GENERATOR -->
-<div class="generator-wrap" id="generator">
-  <div class="gen-card">
-    <h2><span class="dot"></span> AI Design Generator</h2>
-
-    <div class="gen-input-row">
-      <input type="text" id="designPrompt" placeholder="Deskripsikan desain Anda... (misal: poster event musik modern)" />
-      <button class="btn-primary" id="generateBtn" onclick="generateDesign()">Generate</button>
-    </div>
-
-    <div class="select-row">
-      <select id="designType">
-        <option value="poster">🖼 Poster</option>
-        <option value="banner">📐 Banner</option>
-        <option value="instagram_post">📷 Instagram Post</option>
-        <option value="story">📱 Story</option>
-        <option value="logo_concept">✦ Konsep Logo</option>
-        <option value="brochure">📄 Brosur</option>
-      </select>
-      <select id="designStyle">
-        <option value="modern minimalis">Modern Minimalis</option>
-        <option value="bold & colorful">Bold & Colorful</option>
-        <option value="elegant & luxury">Elegant & Luxury</option>
-        <option value="playful & fun">Playful & Fun</option>
-        <option value="corporate & professional">Corporate & Professional</option>
-        <option value="retro & vintage">Retro & Vintage</option>
-      </select>
-      <select id="outputLang">
-        <option value="Indonesia">🇮🇩 Bahasa Indonesia</option>
-        <option value="Inggris">🇺🇸 English</option>
-      </select>
-    </div>
-
-    <div class="result-box" id="resultBox">
-      <div class="result-label" id="resultLabel">Hasil Generasi</div>
-      <div class="result-text" id="resultText"></div>
-      <div class="result-actions" id="resultActions" style="display:none;">
-        <button class="btn-outline" onclick="copyResult()">📋 Salin</button>
-        <button class="btn-outline" onclick="generateDesign()">🔄 Regenerate</button>
-        <button class="btn-outline" onclick="generateCaption()">✍️ Buat Caption</button>
+      <div id="registerForm" style="display: none;">
+        <div class="gen-field">
+          <label class="field-label">Nama Lengkap</label>
+          <input type="text" id="regName" class="field-input" placeholder="Nama Anda">
+        </div>
+        <div class="gen-field">
+          <label class="field-label">Email</label>
+          <input type="email" id="regEmail" class="field-input" placeholder="contoh@email.com">
+        </div>
+        <div class="gen-field" style="margin-bottom: 2rem;">
+          <label class="field-label">Password</label>
+          <input type="password" id="regPass" class="field-input" placeholder="Buat password">
+        </div>
+        <button class="btn-generate" onclick="Auth.register()">Buat Akun</button>
+        <p style="text-align:center; margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted)">
+          Sudah punya akun? <a href="javascript:void(0)" onclick="Auth.toggleMode('login')"
+            style="color:var(--accent); text-decoration:none; font-weight:600;">Masuk</a>
+        </p>
       </div>
     </div>
-
   </div>
-</div>
 
-<!-- FEATURES -->
-<div class="section" id="features">
-  <div class="section-label">Fitur Utama</div>
-  <div class="section-title">Semua yang Anda Butuhkan</div>
-  <div class="section-sub">Lima fitur inti yang membuat Vizora menjadi platform desain AI paling lengkap untuk kreator modern.</div>
+  <div class="app" id="appContainer">
 
-  <div class="features-grid">
-    <div class="feat-card">
-      <div class="feat-icon" style="background:rgba(124,109,250,0.15);">✦</div>
-      <h3>AI Design Generator</h3>
-      <p>Hasilkan desain otomatis hanya dari deskripsi teks. Dapatkan beberapa variasi yang siap pakai atau diedit lebih lanjut.</p>
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 3L12 21L19.5 3" stroke="white" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M8.5 7L12 15L15.5 7" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="brand-name">VIZORA</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" onclick="App.go('dashboard')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="generator" onclick="App.go('generator')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <span>AI Generator</span>
+        </button>
+        <button class="nav-item" data-page="editor" onclick="App.go('editor')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          <span>Design Editor</span>
+        </button>
+        <button class="nav-item" data-page="templates" onclick="App.go('templates')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+          <span>Templates</span>
+        </button>
+        <button class="nav-item" data-page="collab" onclick="App.go('collab')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Collaboration</span>
+          <span class="nav-badge" id="collabBadge">1</span>
+        </button>
+      </nav>
+      <div class="sidebar-section-label">RECENT</div>
+      <div class="sidebar-recents" id="sidebarRecents">
+        <div class="sidebar-empty">Belum ada proyek</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="Auth.handleUserClick()" style="position: relative;">
+          <div class="avatar-sm" id="sidebarAvatar">G</div>
+          <div class="user-meta" style="flex: 1">
+            <div class="user-name-sm" id="sidebarName">Guest Mode</div>
+            <div class="user-plan" id="sidebarPlan">Klik untuk Login</div>
+          </div>
+          <button class="icon-btn" id="logoutBtn" onclick="event.stopPropagation(); Auth.logout()" data-tooltip="Logout"
+            style="width: 30px; height: 30px; display: none;">
+            <svg width="15" height="15" fill="none" stroke="#ef4444" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <div class="app-body">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" onclick="App.toggleSidebar()" title="Menu">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span>Vizora</span>
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+            <span id="bcPage">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-center" id="editorTools" style="display:none">
+          <button class="tool-btn active" id="toolSelect" onclick="Editor.tool('select')" data-tooltip="Select (V)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-7 1-4 7z" />
+            </svg>
+          </button>
+          <button class="tool-btn" id="toolText" onclick="Editor.tool('text')" data-tooltip="Text (T)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+          </button>
+          <button class="tool-btn" id="toolRect" onclick="Editor.tool('rect')" data-tooltip="Rectangle (R)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+          </button>
+          <button class="tool-btn" id="toolCircle" onclick="Editor.tool('circle')" data-tooltip="Circle (C)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+          </button>
+          <button class="tool-btn" id="toolImg" onclick="Editor.triggerImg()" data-tooltip="Image (I)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </button>
+          <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="Editor.loadImg(event)" />
+          <div class="tool-sep"></div>
+          <button class="tool-btn" onclick="Editor.undo()" data-tooltip="Undo (Ctrl+Z)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="9 14 4 9 9 4" />
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+            </svg>
+          </button>
+          <button class="tool-btn" onclick="Editor.redo()" data-tooltip="Redo (Ctrl+Y)">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="15 14 20 9 15 4" />
+              <path d="M4 20v-7a4 4 0 0 0 4-4h12" />
+            </svg>
+          </button>
+          <div class="tool-sep"></div>
+          <button class="tool-btn" onclick="Editor.setZoom(Editor.scale - 0.25)" data-tooltip="Zoom Out">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <span id="zoomLevel"
+            style="font-size: 0.85rem; font-weight: 600; min-width: 45px; text-align: center; color: var(--text-main);">100%</span>
+          <button class="tool-btn" onclick="Editor.setZoom(Editor.scale + 0.25)" data-tooltip="Zoom In">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <div class="tool-sep"></div>
+          <select class="tool-select" onchange="Editor.resize(this.value)">
+            <option value="1080,1080">Post (1080×1080)</option>
+            <option value="1080,1920">Story (1080×1920)</option>
+            <option value="1920,1080">Banner (1920×1080)</option>
+            <option value="794,1123">Poster A4</option>
+          </select>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" onclick="Theme.toggle()" data-tooltip="Ubah Tema" id="themeBtn">
+            <svg id="iconSun" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="iconMoon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24" style="display:none">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="btn-outline-sm" id="saveBtn" onclick="Storage.save()" style="display:none">💾 Simpan</button>
+          <button class="btn-primary-sm" id="exportBtn" onclick="ExportM.show()" style="display:none">⬇️ Export</button>
+          <div class="avatar-sm topbar-avatar" id="topbarAvatar">U</div>
+        </div>
+      </header>
+
+      <!-- PAGES -->
+      <main class="main" id="mainArea">
+
+        <!-- ══ DASHBOARD ══ -->
+        <div class="page active" id="page-dashboard">
+          <div class="dash-hero">
+            <div>
+              <div class="dash-greeting" id="dashGreeting">Selamat datang! 👋</div>
+              <h1 class="dash-title">Apa yang ingin kamu<br><span class="gradient-text">buat hari ini?</span></h1>
+            </div>
+            <div class="dash-actions">
+              <button class="dash-action-card" onclick="App.go('generator')">
+                <div class="dac-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">✦</div>
+                <div class="dac-label">AI Generator</div>
+                <div class="dac-sub">Buat dari deskripsi teks</div>
+              </button>
+              <button class="dash-action-card" onclick="App.go('editor')">
+                <div class="dac-icon" style="background:linear-gradient(135deg,#ec4899,#f97316)">✏️</div>
+                <div class="dac-label">Design Editor</div>
+                <div class="dac-sub">Canvas drag & drop</div>
+              </button>
+              <button class="dash-action-card" onclick="App.go('templates')">
+                <div class="dac-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">📐</div>
+                <div class="dac-label">Templates</div>
+                <div class="dac-sub">Mulai dari template</div>
+              </button>
+            </div>
+          </div>
+          <div class="dash-stats">
+            <div class="stat-card">
+              <div class="stat-val" id="statGen">0</div>
+              <div class="stat-label">AI Generates</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statProj">0</div>
+              <div class="stat-label">Proyek Tersimpan</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statTpl">5</div>
+              <div class="stat-label">Templates</div>
+            </div>
+          </div>
+          <div class="section-header">
+            <h2>Proyek Terkini</h2>
+          </div>
+          <div class="projects-grid" id="projectsGrid">
+            <div class="empty-state">
+              <div class="empty-icon">🎨</div>
+              <div class="empty-text">Belum ada proyek tersimpan.<br>Buat desain pertamamu!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ AI GENERATOR ══ -->
+        <div class="page" id="page-generator">
+          <div class="gen-layout">
+            <div class="gen-main">
+              <div class="page-header">
+                <h2>✦ AI Design Generator</h2>
+                <p>Deskripsikan desainmu, biarkan AI yang berkerja</p>
+              </div>
+              <div class="gen-card">
+
+                <div class="gen-field">
+                  <label class="field-label">💬 Deskripsi Desain</label>
+                  <textarea id="designPrompt" class="field-textarea" rows="3"
+                    placeholder="Contoh: Poster event musik festival jazz modern dengan nuansa gelap dan elegan..."></textarea>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-field">
+                    <label class="field-label">Tipe</label>
+                    <select id="designType" class="field-select">
+                      <option value="poster">🖼 Poster</option>
+                      <option value="banner">📐 Banner</option>
+                      <option value="instagram_post">📷 Instagram Post</option>
+                      <option value="story">📱 Story</option>
+                      <option value="logo_concept">✦ Konsep Logo</option>
+                      <option value="brochure">📄 Brosur</option>
+                    </select>
+                  </div>
+                  <div class="gen-field">
+                    <label class="field-label">Gaya</label>
+                    <select id="designStyle" class="field-select">
+                      <option value="modern minimalis">Modern Minimalis</option>
+                      <option value="bold & colorful">Bold & Colorful</option>
+                      <option value="elegant & luxury">Elegant & Luxury</option>
+                      <option value="playful & fun">Playful & Fun</option>
+                      <option value="corporate & professional">Corporate & Professional</option>
+                      <option value="retro & vintage">Retro & Vintage</option>
+                    </select>
+                  </div>
+                  <div class="gen-field">
+                    <label class="field-label">Bahasa</label>
+                    <select id="outputLang" class="field-select">
+                      <option value="Indonesia">🇮🇩 Indonesia</option>
+                      <option value="Inggris">🇺🇸 English</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn-generate" id="generateBtn" onclick="AIGen.run()">
+                  <span id="genBtnText">✦ Generate Desain</span>
+                  <div class="spinner hidden" id="genSpinner"></div>
+                </button>
+              </div>
+
+              <!-- Result -->
+              <div class="gen-result hidden" id="genResult">
+                <div class="result-header">
+                  <span class="result-label" id="resultLabel">Hasil</span>
+                  <div class="result-actions">
+                    <button class="btn-sm" onclick="AIGen.copy()">📋 Salin</button>
+                    <button class="btn-sm" onclick="AIGen.caption()">✍️ Caption</button>
+                    <button class="btn-sm" onclick="AIGen.run()">🔄 Regenerate</button>
+                  </div>
+                </div>
+                <div class="result-visual" id="resultVisual"></div>
+              </div>
+            </div>
+
+            <!-- History Sidebar -->
+            <aside class="gen-history">
+              <div class="history-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>📜 Riwayat</span>
+                <button class="icon-btn" style="color: #ef4444; width: 24px; height: 24px;" onclick="AIGen.clearHistory()" data-tooltip="Hapus Semua Riwayat">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                </button>
+              </div>
+              <div id="historyList">
+                <div class="sidebar-empty">Belum ada riwayat</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ══ EDITOR ══ -->
+        <div class="page editor-page" id="page-editor">
+          <div class="editor-body">
+            <div class="editor-canvas-wrap">
+              <div class="canvas-bg">
+                <div class="canvas-stage" id="canvasStage" onclick="Editor.stageClick(event)"
+                  onmousedown="Editor.stageDown(event)"></div>
+              </div>
+            </div>
+            <aside class="props-panel" id="propsPanel">
+              <div class="props-title">Properties</div>
+              <div id="propsEmpty" class="props-empty">Pilih atau buat elemen di canvas</div>
+              <div id="propsForm" class="props-form hidden">
+                <div class="prop-group" id="propText">
+                  <div class="prop-label">Teks</div>
+                  <input type="text" class="prop-input" id="pText" oninput="Editor.applyProp('text',this.value)"
+                    placeholder="Teks..." />
+                  <div class="prop-row">
+                    <input type="number" class="prop-input-sm" id="pFontSize" value="24"
+                      oninput="Editor.applyProp('fontSize',this.value+'px')" min="8" max="200" /> px
+                  </div>
+                  <select class="prop-input" id="pFontWeight" onchange="Editor.applyProp('fontWeight',this.value)">
+                    <option value="400">Regular</option>
+                    <option value="600">Semibold</option>
+                    <option value="700">Bold</option>
+                    <option value="800">Extrabold</option>
+                  </select>
+                </div>
+                <div class="prop-group">
+                  <div class="prop-label">Warna</div>
+                  <div class="prop-row">
+                    <label class="prop-color-label">Fill</label>
+                    <input type="color" class="prop-color" id="pColor" value="#6366f1"
+                      oninput="Editor.applyProp('color',this.value)" />
+                  </div>
+                  <div class="prop-row">
+                    <label class="prop-color-label">Background</label>
+                    <input type="color" class="prop-color" id="pBg" value="#ffffff"
+                      oninput="Editor.applyProp('background',this.value)" />
+                    <button class="btn-xs" onclick="Editor.applyProp('background','transparent')">None</button>
+                  </div>
+                </div>
+                <div class="prop-group">
+                  <div class="prop-label">Posisi & Ukuran</div>
+                  <div class="prop-row">
+                    <label class="prop-color-label">X</label>
+                    <input type="number" class="prop-input-sm" id="pX"
+                      oninput="Editor.applyProp('left',this.value+'px')" />
+                    <label class="prop-color-label">Y</label>
+                    <input type="number" class="prop-input-sm" id="pY"
+                      oninput="Editor.applyProp('top',this.value+'px')" />
+                  </div>
+                  <div class="prop-row">
+                    <label class="prop-color-label">W</label>
+                    <input type="number" class="prop-input-sm" id="pW"
+                      oninput="Editor.applyProp('width',this.value+'px')" />
+                    <label class="prop-color-label">H</label>
+                    <input type="number" class="prop-input-sm" id="pH"
+                      oninput="Editor.applyProp('height',this.value+'px')" />
+                  </div>
+                </div>
+                <div class="prop-group">
+                  <div class="prop-label">Opacity</div>
+                  <input type="range" class="prop-range" id="pOpacity" min="0" max="100" value="100"
+                    oninput="Editor.applyProp('opacity',this.value/100)" />
+                </div>
+                <div class="prop-group">
+                  <div class="prop-label">Border Radius</div>
+                  <input type="range" class="prop-range" id="pRadius" min="0" max="200" value="0"
+                    oninput="Editor.applyProp('borderRadius',this.value+'px')" />
+                </div>
+                <button class="btn-danger-sm" onclick="Editor.deleteSelected()">🗑 Hapus Elemen</button>
+              </div>
+              <div class="props-title" style="margin-top:1rem">Canvas</div>
+              <div class="prop-group">
+                <div class="prop-label">Background Canvas</div>
+                <input type="color" class="prop-color" id="canvasBg" value="#ffffff"
+                  oninput="Editor.setCanvasBg(this.value)" />
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ══ TEMPLATES ══ -->
+        <div class="page" id="page-templates">
+          <div class="page-header">
+            <h2>📐 Templates</h2>
+            <p>Mulai dari template profesional yang sudah siap pakai</p>
+          </div>
+          <div class="tpl-filters">
+            <button class="filter-btn active" onclick="Templates.filter('all',this)">Semua</button>
+            <button class="filter-btn" onclick="Templates.filter('social',this)">Social Media</button>
+            <button class="filter-btn" onclick="Templates.filter('poster',this)">Poster</button>
+            <button class="filter-btn" onclick="Templates.filter('banner',this)">Banner</button>
+            <button class="filter-btn" onclick="Templates.filter('logo',this)">Logo</button>
+          </div>
+          <div class="tpl-grid" id="tplGrid"></div>
+        </div>
+
+        <!-- ══ COLLABORATION ══ -->
+        <div class="page" id="page-collab">
+          <div class="page-header">
+            <h2>👥 Collaboration</h2>
+            <p>Kerja tim real-time dalam satu ruang desain</p>
+          </div>
+          <div class="collab-layout">
+            <div class="collab-main">
+              <div class="collab-me-card" id="collabMeCard">
+                <div class="avatar-lg" id="collabMyAvatar">U</div>
+                <div>
+                  <div class="collab-my-name" id="collabMyName">Memuat...</div>
+                  <div class="collab-my-sub">Sesi Anda — <span class="online-dot-text">● Online</span></div>
+                </div>
+              </div>
+              <div class="collab-section-title">🟢 Online Sekarang</div>
+              <div class="collab-users-list" id="collabUsersList">
+                <div class="sidebar-empty">Buka tab baru untuk berkolaborasi</div>
+              </div>
+              <div class="collab-section-title">⚡ Aktivitas</div>
+              <div class="collab-activity" id="collabActivity">
+                <div class="sidebar-empty">Belum ada aktivitas</div>
+              </div>
+            </div>
+            <div class="collab-chat-panel">
+              <div class="chat-header">💬 Chat Tim</div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="sidebar-empty">Belum ada pesan</div>
+              </div>
+              <div class="chat-typing" id="chatTyping"></div>
+              <div class="chat-input-row">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ketik pesan..."
+                  onkeydown="Collab.key(event)" oninput="Collab.typing()" />
+                <button class="chat-send" onclick="Collab.send()">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon" style="background:rgba(242,95,140,0.15);">✏️</div>
-      <h3>Design Editor</h3>
-      <p>Edit desain dengan drag & drop yang intuitif. Ubah warna, font, dan tambahkan elemen gambar atau ikon dengan mudah.</p>
+  </div>
+
+  <!-- ═══ MODALS ═══ -->
+  <div class="overlay" id="overlay" onclick="Modal.close()" style="display:none"></div>
+  <div class="modal" id="modal" style="display:none">
+    <div class="modal-header"><span id="modalTitle">Modal</span><button class="modal-close"
+        onclick="Modal.close()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Onboarding -->
+  <div class="onboarding" id="onboarding" style="display:none">
+    <div class="onboarding-card">
+      <div class="onboarding-step" id="obStep">1/3</div>
+      <div class="onboarding-icon" id="obIcon">✦</div>
+      <div class="onboarding-title" id="obTitle">Selamat datang di Vizora!</div>
+      <div class="onboarding-desc" id="obDesc">Platform desain AI terlengkap untuk kreator modern Indonesia.</div>
+      <div class="onboarding-dots">
+        <span class="ob-dot active" id="obDot0"></span>
+        <span class="ob-dot" id="obDot1"></span>
+        <span class="ob-dot" id="obDot2"></span>
+      </div>
+      <div class="onboarding-btns">
+        <button class="btn-outline-sm" onclick="Onboard.skip()">Lewati</button>
+        <button class="btn-primary-sm" onclick="Onboard.next()" id="obNext">Lanjut →</button>
+      </div>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon" style="background:rgba(56,217,192,0.15);">🤖</div>
-      <h3>Smart Assistant AI</h3>
-      <p>Asisten cerdas yang menganalisis desain Anda dan memberikan saran perbaikan layout, warna, serta rekomendasi estetika.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon" style="background:rgba(255,200,80,0.15);">⚡</div>
-      <h3>Auto Content Generator</h3>
-      <p>Ubah satu desain ke berbagai format sekaligus: post Instagram, story, banner web, atau caption otomatis siap posting.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon" style="background:rgba(100,200,255,0.15);">👥</div>
-      <h3>Collaboration</h3>
-      <p>Kerja tim secara real-time dalam satu kanvas. Beri komentar, notifikasi perubahan, dan bagikan desain dengan tim Anda.</p>
-    </div>
-  </div>
-</div>
-
-<!-- USE CASE -->
-<div class="section" id="usecase">
-  <div class="section-label">Use Case</div>
-  <div class="section-title">Siapa yang Terlibat?</div>
-  <div class="section-sub">Aplikasi Vizora melibatkan dua aktor utama dengan peran yang saling melengkapi.</div>
-
-  <div class="usecase-tabs">
-    <button class="tab-btn active" onclick="switchTab('user')">👤 Pengguna</button>
-    <button class="tab-btn" onclick="switchTab('ai')">🤖 AI Design Engine</button>
   </div>
 
-  <div class="usecase-content active" id="tab-user">
-    <ul class="usecase-list">
-      <li data-num="1">Menginput ide atau teks deskripsi desain yang ingin dibuat ke dalam sistem.</li>
-      <li data-num="2">Memilih dan mengedit desain yang dihasilkan AI sesuai kebutuhan dan selera.</li>
-      <li data-num="3">Menambahkan atau mengubah elemen desain seperti gambar, ikon, warna, dan tipografi.</li>
-      <li data-num="4">Berkolaborasi dengan pengguna lain secara real-time dalam satu proyek desain bersama.</li>
-      <li data-num="5">Mengekspor atau mempublikasikan desain final ke berbagai platform dan format file.</li>
-    </ul>
-  </div>
-
-  <div class="usecase-content" id="tab-ai">
-    <ul class="usecase-list">
-      <li data-num="1">Menganalisis input teks dan instruksi dari pengguna untuk memahami konteks desain.</li>
-      <li data-num="2">Menghasilkan desain secara otomatis berdasarkan prompt, gaya, dan format yang dipilih.</li>
-      <li data-num="3">Menyesuaikan layout, komposisi warna, dan tipografi secara algoritmik untuk estetika optimal.</li>
-      <li data-num="4">Memberikan saran dan rekomendasi perbaikan desain menggunakan analisis visual AI.</li>
-      <li data-num="5">Mengubah dan mengadaptasi desain ke berbagai format output secara otomatis.</li>
-    </ul>
-  </div>
-</div>
-
-<!-- COMPARISON -->
-<div class="section" id="compare">
-  <div class="section-label">Perbandingan</div>
-  <div class="section-title">Vizora vs Kompetitor</div>
-  <div class="section-sub">Bagaimana Vizora dibandingkan dengan aplikasi desain populer lainnya di pasar.</div>
-
-  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;">
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th>Fitur</th>
-          <th class="vizora-col">Vizora</th>
-          <th>Canva</th>
-          <th>Adobe</th>
-          <th>Figma</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>AI Design Generator</td>
-          <td class="vizora-col check">✓ Penuh</td>
-          <td class="check">✓ Terbatas</td>
-          <td class="cross">Sebagian</td>
-          <td class="cross">Tidak</td>
-        </tr>
-        <tr>
-          <td>Auto Layout Adjustment</td>
-          <td class="vizora-col check">✓</td>
-          <td class="cross">✗</td>
-          <td class="cross">✗</td>
-          <td class="check">✓</td>
-        </tr>
-        <tr>
-          <td>Smart Assistant Feedback</td>
-          <td class="vizora-col check">✓ Real-time</td>
-          <td class="cross">✗</td>
-          <td class="cross">Terbatas</td>
-          <td class="cross">✗</td>
-        </tr>
-        <tr>
-          <td>Auto Content Multi-Format</td>
-          <td class="vizora-col check">✓</td>
-          <td class="check">✓</td>
-          <td class="cross">✗</td>
-          <td class="cross">✗</td>
-        </tr>
-        <tr>
-          <td>Kolaborasi Real-time</td>
-          <td class="vizora-col check">✓</td>
-          <td class="check">✓</td>
-          <td class="cross">Terbatas</td>
-          <td class="check">✓</td>
-        </tr>
-        <tr>
-          <td>Offline Mode</td>
-          <td class="vizora-col check">✓ Sync Otomatis</td>
-          <td class="cross">✗</td>
-          <td class="check">✓</td>
-          <td class="cross">✗</td>
-        </tr>
-        <tr>
-          <td>Auto Branding Kit</td>
-          <td class="vizora-col check">✓</td>
-          <td class="check">✓</td>
-          <td class="cross">✗</td>
-          <td class="cross">✗</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="logo" style="font-size:1.1rem;margin-bottom:0.4rem;">VIZORA</div>
-  <p>© 2026 Vizora AI Design Platform. Laporan Fitur & Use Case.</p>
-</footer>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script>
-  /* ─── NAVIGATION ─── */
-  function scrollTo(id) {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  /* ─── TABS ─── */
-  function switchTab(name) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.usecase-content').forEach(c => c.classList.remove('active'));
-    event.target.classList.add('active');
-    document.getElementById('tab-' + name).classList.add('active');
-  }
-
-  /* ─── TOAST ─── */
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2500);
-  }
-
-  /* ─── COPY ─── */
-  function copyResult() {
-    const text = document.getElementById('resultText').textContent;
-    navigator.clipboard.writeText(text).then(() => showToast('✓ Teks berhasil disalin!'));
-  }
-
-  /* ─── GENERATE CAPTION ─── */
-  async function generateCaption() {
-    const result = document.getElementById('resultText').textContent;
-    if (!result) return;
-    const prompt = document.getElementById('designPrompt').value;
-    await callAPI(
-      `Berdasarkan konsep desain ini: "${result.substring(0,300)}".\nBuat 3 caption menarik untuk media sosial (Instagram/LinkedIn) dalam bahasa Indonesia yang engaging, gunakan emoji yang relevan. Setiap caption 1-3 kalimat.`,
-      '✍️ Caption Media Sosial'
-    );
-  }
-
-  /* ─── MAIN GENERATE ─── */
-  async function generateDesign() {
-    const prompt = document.getElementById('designPrompt').value.trim();
-    if (!prompt) { showToast('⚠️ Masukkan deskripsi desain terlebih dahulu'); return; }
-
-    const type = document.getElementById('designType').value;
-    const style = document.getElementById('designStyle').value;
-    const lang  = document.getElementById('outputLang').value;
-
-    const typeLabel = document.getElementById('designType').options[document.getElementById('designType').selectedIndex].text;
-
-    const systemPrompt = `Kamu adalah Vizora, asisten AI untuk desain grafis profesional. 
-Berikan panduan desain yang detail, kreatif, dan actionable dalam bahasa ${lang}.
-Format respons dengan jelas menggunakan emoji dan struktur yang mudah dibaca.`;
-
-    const userPrompt = `Buat panduan desain ${typeLabel} dengan detail berikut:
-- Konsep/Tema: ${prompt}
-- Gaya Desain: ${style}
-- Tipe Output: ${typeLabel}
-
-Berikan:
-1. 🎨 Konsep Visual & Mood Board (2-3 kalimat deskriptif)
-2. 🖌️ Palet Warna (4-5 warna dengan kode hex)
-3. ✏️ Tipografi (font utama + font pendukung + alasan)
-4. 📐 Layout & Komposisi (struktur & hierarki elemen)
-5. 🖼️ Elemen Visual Utama (3-4 elemen kunci)
-6. 💡 Tips Eksekusi (2-3 saran praktis)
-
-Jadikan panduan ini inspiratif dan langsung bisa diimplementasikan!`;
-
-    await callAPI(userPrompt, '✦ Panduan Desain AI', systemPrompt);
-  }
-
-  /* ─── CALL ANTHROPIC API ─── */
-  async function callAPI(userMsg, label, systemMsg = '') {
-    const btn       = document.getElementById('generateBtn');
-    const resultBox = document.getElementById('resultBox');
-    const resultText = document.getElementById('resultText');
-    const resultLabel = document.getElementById('resultLabel');
-    const resultActions = document.getElementById('resultActions');
-
-    btn.disabled = true;
-    resultBox.classList.add('show');
-    resultLabel.textContent = label;
-    resultActions.style.display = 'none';
-    resultText.innerHTML = '<div class="loading"><span></span><span></span><span></span></div>';
-
-    try {
-      const body = {
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: userMsg }]
-      };
-      if (systemMsg) body.system = systemMsg;
-
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-
-      const data = await res.json();
-
-      if (data.error) throw new Error(data.error.message);
-
-      const text = data.content.map(i => i.text || '').join('\n').trim();
-      resultText.textContent = text;
-      resultActions.style.display = 'flex';
-    } catch (err) {
-      resultText.textContent = '⚠️ Gagal menghubungi AI. Pastikan API Key Anthropic sudah dikonfigurasi.\n\nError: ' + err.message;
-    } finally {
-      btn.disabled = false;
-    }
-  }
-</script>
+  <script src="script.js"></script>
 </body>
+
 </html>
